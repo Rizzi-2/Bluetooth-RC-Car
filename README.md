@@ -1,13 +1,13 @@
-# Bluetooth-RC-Car
+# Bluetooth RC Car
 
-## Description
+## 📌 Description
 A Bluetooth-controlled robotic car built using an Arduino Nano, HC-05 Bluetooth Module, and L298N Motor Driver. It allows users to wirelessly control the car's movements (forward, backward, left, and right) using a smartphone via Bluetooth.
 
-## Components Used
+## 🛠️ Components Used
 - Arduino Nano
 - HC-05 Bluetooth Module
 - L298N Motor Driver
-- DC Motors (2)
+- TO Motors (2)
 - Wheels (2)
 - Car Chassis
 - Mini Breadboard
@@ -15,7 +15,7 @@ A Bluetooth-controlled robotic car built using an Arduino Nano, HC-05 Bluetooth 
 - Lithium-ion Batteries (2)
 - Jumper Wires
 
-## Pin Connections
+## 🔌 Pin Connections
 
 ### HC-05 Bluetooth Module
 
@@ -46,13 +46,17 @@ A Bluetooth-controlled robotic car built using an Arduino Nano, HC-05 Bluetooth 
 - Battery positive → 12V terminal on L298N
 - Battery negative → GND
 
-## How It Works
+## ⚙️ How It Works
 The HC-05 Bluetooth Module receives commands from a smartphone and sends them to the Arduino Nano. The Arduino processes these commands and controls the L298N Motor Driver, which drives the two motors to move the car in different directions.
 
-## Software Used
+## 💻 Software Used
 - Arduino IDE
 - C++
 - Bluetooth Control Application
 
-## Objective
+## 🎯 Objective
 To build a wireless remote-controlled car that can move in different directions using Bluetooth technology.
+
+
+## 📚 What I Learned
+Through this project, I learned about Bluetooth communication, motor control, Arduino programming, circuit connections, and troubleshooting electronic systems.
