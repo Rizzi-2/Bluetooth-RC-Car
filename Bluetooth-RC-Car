@@ -1,0 +1,250 @@
+#define ENA 9
+#define IN1 2
+#define IN2 3
+#define IN3 4
+#define IN4 5
+#define ENB 10
+
+int incomingByte = 0;
+
+int speed_min = 125;
+int speed_max = 255;
+
+int speed_left = speed_max;
+int speed_right = speed_max;
+
+void left();
+void right();
+void forward();
+void backward();
+void stopy();
+void forward_left();
+void forward_right();
+void back_left();
+void back_right();
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(ENA, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(ENB, OUTPUT);
+
+  stopy();
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    incomingByte = Serial.read();
+  }
+
+  switch (incomingByte) {
+
+    case 'S':
+      stopy();
+      incomingByte = '*';
+      break;
+
+    case 'B':
+      backward();
+      incomingByte = '*';
+      break;
+
+    case 'F':
+      forward();
+      incomingByte = '*';
+      break;
+
+    case 'L':
+      right();
+      incomingByte = '*';
+      break;
+
+    case 'R':
+      left();
+      incomingByte = '*';
+      break;
+
+    case '1':
+      speed_left = 20;
+      speed_right = 20;
+      incomingByte = '*';
+      break;
+
+    case '2':
+      speed_left = 40;
+      speed_right = 40;
+      incomingByte = '*';
+      break;
+
+    case '3':
+      speed_left = 60;
+      speed_right = 60;
+      incomingByte = '*';
+      break;
+
+    case '4':
+      speed_left = 80;
+      speed_right = 80;
+      incomingByte = '*';
+      break;
+
+    case '5':
+      speed_left = 100;
+      speed_right = 100;
+      incomingByte = '*';
+      break;
+
+    case '6':
+      speed_left = 120;
+      speed_right = 120;
+      incomingByte = '*';
+      break;
+
+    case '7':
+      speed_left = 140;
+      speed_right = 140;
+      incomingByte = '*';
+      break;
+
+    case '8':
+      speed_left = 160;
+      speed_right = 160;
+      incomingByte = '*';
+      break;
+
+    case '9':
+      speed_left = 200;
+      speed_right = 200;
+      incomingByte = '*';
+      break;
+
+    case 'q':
+      speed_left = 255;
+      speed_right = 255;
+      incomingByte = '*';
+      break;
+
+    case 'H':
+      back_right();
+      incomingByte = '*';
+      break;
+
+    case 'J':
+      back_left();
+      incomingByte = '*';
+      break;
+
+    case 'G':
+      forward_right();
+      incomingByte = '*';
+      break;
+
+    case 'I':
+      forward_left();
+      incomingByte = '*';
+      break;
+  }
+}
+
+// Move forward
+void forward() {
+  analogWrite(ENA, speed_left);
+  analogWrite(ENB, speed_right);
+
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+// Move backward
+void backward() {
+  analogWrite(ENA, speed_left);
+  analogWrite(ENB, speed_right);
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+}
+
+// Turn left
+void left() {
+  analogWrite(ENA, speed_left);
+  analogWrite(ENB, speed_right);
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+// Turn right
+void right() {
+  analogWrite(ENA, speed_left);
+  analogWrite(ENB, speed_right);
+
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+}
+
+// Stop motors
+void stopy() {
+  analogWrite(ENA, 0);
+  analogWrite(ENB, 0);
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+}
+
+// Forward and right
+void forward_right() {
+  analogWrite(ENA, speed_left);
+  analogWrite(ENB, 0);
+
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+// Forward and left
+void forward_left() {
+  analogWrite(ENA, 0);
+  analogWrite(ENB, speed_right);
+
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+}
+
+// Backward and right
+void back_right() {
+  analogWrite(ENA, speed_left);
+  analogWrite(ENB, 0);
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+}
+
+// Backward and left
+void back_left() {
+  analogWrite(ENA, 0);
+  analogWrite(ENB, speed_right);
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+}
